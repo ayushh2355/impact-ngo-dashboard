@@ -7,7 +7,8 @@ import ProgramsTable from './components/ProgramsTable';
 import GuideSidebar from './components/GuideSidebar';
 import './index.css';
 
-const API_BASE = 'http://localhost:5001/api/kpi';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+const API_BASE = `${API_URL}/api/kpi`;
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -25,7 +26,7 @@ function App() {
     const fetchData = async () => {
       try {
         const [healthRes, cpiRes, progRes, demoRes, trendsRes, dqRes] = await Promise.all([
-          fetch('http://localhost:5001/api/health').catch(() => null),
+          fetch(`${API_URL}/api/health`).catch(() => null),
           fetch(`${API_BASE}/cost-per-impact`),
           fetch(`${API_BASE}/programme-progress`),
           fetch(`${API_BASE}/demographic-reach`),
